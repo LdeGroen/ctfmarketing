@@ -5,8 +5,9 @@ export const API_URL = import.meta.env.VITE_API_URL || 'https://backend.cafethea
 // artiestenomgeving. Daarna gaat er bij elk verzoek een sessietoken mee (sinds
 // 22-11-2026, audit BE-S-01; daarvoor de pincode zelf): dan verloopt de link
 // van een gekoppelde inzending niet. Bewaard in localStorage, zodat een maker
-// na een week gewoon terugkomt; uitloggen trekt het token in. Een browser van
-// vóór die dag heeft nog een pincode bewaard; die gaat in de overgang nog mee.
+// na een week gewoon terugkomt; uitloggen trekt het token in. Een pincode die
+// een browser van vóór die dag nog bewaard had, opent sinds 16-12-2026 niets
+// meer; die ruimen we alleen nog op.
 const SESSIE_KEY = 'ctfmarketing_sessie_v1';
 const PINCODE_KEY = 'ctfmarketing_pincode_v1';
 
@@ -15,8 +16,8 @@ function lees(sleutel) {
 }
 
 export const sessie = {
-    /** Ingelogd (met een token, of nog met een oude pincode)? */
-    lees: () => lees(SESSIE_KEY) || lees(PINCODE_KEY),
+    /** Ingelogd? */
+    lees: () => lees(SESSIE_KEY),
     zet: (token) => {
         try {
             localStorage.setItem(SESSIE_KEY, token);
@@ -33,9 +34,7 @@ export const sessie = {
 
 function authHeaders() {
     const token = lees(SESSIE_KEY);
-    if (token) return { 'X-Portaal-Sessie': token };
-    const pin = lees(PINCODE_KEY);
-    return pin ? { 'X-Artist-Pincode': pin } : {};
+    return token ? { 'X-Portaal-Sessie': token } : {};
 }
 
 // Het verzoek zelf komt uit ctf-ui (audit FRM-13, 23-11-2026).
