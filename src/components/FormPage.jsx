@@ -12,7 +12,7 @@ export const datumTekst = (iso, lang) => {
 };
 export const vul = (tekst, datum) => tekst.replace('{datum}', datum);
 
-const inputCls = "w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#9f4493]";
+const inputCls = "w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-[#9f4493]";
 
 export function FormPage({ token, onBack }) {
     const [lang, setLang] = useState('nl');
@@ -80,7 +80,7 @@ export function FormPage({ token, onBack }) {
     if (error || !submission) {
         return (
             <div className="min-h-screen flex items-center justify-center p-4">
-                <div className="bg-white rounded-2xl shadow p-6 max-w-md text-center">
+                <div className="bg-white rounded-2xl shadow-sm p-6 max-w-md text-center">
                     <AlertTriangle size={32} className="mx-auto text-red-500 mb-3" />
                     <h2 className="text-xl font-bold mb-2">Er ging iets mis</h2>
                     <p className="text-sm text-slate-600">{error}</p>
@@ -366,7 +366,7 @@ function MonoTextField({ label, value, onChange, rows = 5, t, examplesKey, lang 
                 {showExamples ? '▲' : '▼'} {examplesKey === 'short' ? t.example_short : t.example_bio}
             </button>
             {showExamples && (
-                <div className="mt-2 bg-slate-50 border border-slate-200 rounded p-3 space-y-2">
+                <div className="mt-2 bg-slate-50 border border-slate-200 rounded-sm p-3 space-y-2">
                     {examples.map((ex, i) => (
                         <p key={i} className="text-xs text-slate-600 italic">{ex}</p>
                     ))}
@@ -449,7 +449,7 @@ function PhotoGroup({ label, required, photos, onAdd, onRemove, token, aspect })
                         <button
                             type="button"
                             onClick={() => onRemove(i)}
-                            className="absolute top-1 right-1 bg-white/90 hover:bg-white p-1 rounded shadow text-red-600"
+                            className="absolute top-1 right-1 bg-white/90 hover:bg-white p-1 rounded-sm shadow-sm text-red-600"
                             title="Verwijder"
                         ><Trash2 size={12} /></button>
                     </div>
@@ -483,7 +483,7 @@ function VideosInput({ videos, onChange, t }) {
             <div className="space-y-2">
                 {arr.map((v, i) => (
                     <div key={i} className="flex items-center gap-2">
-                        <LinkIcon size={14} className="text-slate-400 flex-shrink-0" />
+                        <LinkIcon size={14} className="text-slate-400 shrink-0" />
                         <input
                             type="url"
                             value={v || ''}

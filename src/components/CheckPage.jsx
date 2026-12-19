@@ -42,7 +42,7 @@ export function CheckPage({ token }) {
     if (error || !submission) {
         return (
             <div className="min-h-screen flex items-center justify-center p-4">
-                <div className="bg-white rounded-2xl shadow p-6 max-w-md text-center">
+                <div className="bg-white rounded-2xl shadow-sm p-6 max-w-md text-center">
                     <AlertTriangle size={32} className="mx-auto text-red-500 mb-3" />
                     <h2 className="text-xl font-bold mb-2">{t.not_open_title}</h2>
                     <p className="text-sm text-slate-600">{error}</p>
@@ -103,7 +103,7 @@ export function CheckPage({ token }) {
                             <div className="text-xs font-semibold uppercase text-slate-500 mb-2">{lang === 'nl' ? 'Geselecteerde foto’s' : 'Selected photos'}</div>
                             <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
                                 {photos.map((p, i) => (
-                                    <a key={i} href={p.url} target="_blank" rel="noopener noreferrer" className="block border rounded overflow-hidden">
+                                    <a key={i} href={p.url} target="_blank" rel="noopener noreferrer" className="block border rounded-sm overflow-hidden">
                                         <img src={p.thumb_url || p.url} alt="" className="w-full h-32 object-cover" />
                                     </a>
                                 ))}
